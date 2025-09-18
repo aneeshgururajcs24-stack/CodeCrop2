@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Crop Forecasting AI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; color: white; margin-bottom: 40px; }
+        .header h1 { font-size: 3rem; margin-bottom: 10px; }
+        .header p { font-size: 1.2rem; opacity: 0.9; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 40px; }
+        .feature-card { background: white; border-radius: 15px; padding: 30px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.1); transition: transform 0.3s ease; }
+        .feature-card:hover { transform: translateY(-5px); }
+        .feature-icon { font-size: 3rem; margin-bottom: 20px; }
+        .feature-title { font-size: 1.5rem; font-weight: bold; color: #333; margin-bottom: 15px; }
+        .feature-desc { color: #666; margin-bottom: 20px; }
+        .btn { background: linear-gradient(45deg, #667eea, #764ba2); color: white; padding: 12px 25px; border: none; border-radius: 25px; text-decoration: none; font-weight: 600; display: inline-block; transition: transform 0.3s ease; }
+        .btn:hover { transform: scale(1.05); }
+        .footer { text-align: center; margin-top: 50px; color: white; opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌾 Indian Crop Forecasting AI</h1>
+            <p>AI-powered crop price predictions and farming recommendations for Indian agriculture</p>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <div class="feature-title">Price Forecasting</div>
+                <div class="feature-desc">Get AI-powered price predictions for major Indian crops with confidence intervals</div>
+                <a href="/forecast" class="btn">Get Forecast</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <div class="feature-title">Crop Recommendations</div>
+                <div class="feature-desc">Personalized crop suggestions based on your location, budget, and risk tolerance</div>
+                <a href="/recommend" class="btn">Get Recommendations</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏪</div>
+                <div class="feature-title">Market Overview</div>
+                <div class="feature-desc">Real-time market analysis and insights for Indian agricultural markets</div>
+                <a href="/market" class="btn">View Market</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <div class="feature-title">Available Crops</div>
+                <div class="feature-desc">Browse current prices and volatility data for major Indian crops</div>
+                <a href="/crops" class="btn">View Crops</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Empowering Indian farmers with AI-driven insights • Data-driven decisions for better yields</p>
+        </div>
+    </div>
+</body>
+</html>

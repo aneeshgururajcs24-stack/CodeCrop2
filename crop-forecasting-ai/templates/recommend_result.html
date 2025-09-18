@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Recommendations - Crop Forecasting AI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; color: white; margin-bottom: 40px; }
+        .header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .back-btn { display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 10px 20px; text-decoration: none; border-radius: 25px; margin-bottom: 20px; }
+        .back-btn:hover { background: rgba(255,255,255,0.3); }
+        .profile-card { background: white; border-radius: 15px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); text-align: center; }
+        .recommendations-grid { display: grid; gap: 20px; }
+        .recommendation-card { background: white; border-radius: 15px; padding: 30px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); position: relative; }
+        .rank-badge { position: absolute; top: -10px; left: 20px; background: linear-gradient(45deg, #667eea, #764ba2); color: white; padding: 8px 16px; border-radius: 20px; font-weight: bold; }
+        .crop-name { font-size: 1.8rem; font-weight: bold; color: #333; margin: 10px 0 20px 0; }
+        .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .detail-item { text-align: center; padding: 15px; background: #f8f9fa; border-radius: 8px; }
+        .detail-value { font-size: 1.3rem; font-weight: bold; color: #333; margin-bottom: 5px; }
+        .detail-label { color: #666; font-size: 0.9rem; }
+        .advice-box { background: #e3f2fd; border-left: 4px solid #2196F3; padding: 15px; border-radius: 5px; margin-top: 15px; }
+        .score-bar { width: 100%; height: 20px; background: #e0e0e0; border-radius: 10px; overflow: hidden; margin: 10px 0; }
+        .score-fill { height: 100%; background: linear-gradient(45deg, #4CAF50, #8BC34A); transition: width 0.3s ease; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/recommend" class="back-btn">← New Recommendations</a>
+
+        <div class="header">
+            <h1>🎯 Your Personalized Recommendations</h1>
+            <p>AI-powered crop suggestions for optimal profitability</p>
+        </div>
+
+        <div class="profile-card">
+            <h2 style="margin-bottom: 20px; color: #333;">📋 Your Farm Profile</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <div>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: #667eea;">{{ location }}</div>
+                    <div style="color: #666;">Location</div>
+                </div>
+                <div>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: #667eea;">{{ farm_size }} bigha</div>
+                    <div style="color: #666;">Farm Size</div>
+                </div>
+                <div>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: #667eea;">{{ budget.title() }}</div>
+                    <div style="color: #666;">Budget Level</div>
+                </div>
+                <div>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: #667eea;">{{ risk_tolerance.title() }}</div>
+                    <div style="color: #666;">Risk Tolerance</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="recommendations-grid">
+            {% for rec in recommendations %}
+            <div class="recommendation-card">
+                <div class="rank-badge">#{{ loop.index }} Choice</div>
+
+                <div class="crop-name">{{ rec.crop_name }}</div>
+
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="color: #666; margin-bottom: 5px;">Recommendation Score</div>
+                    <div class="score-bar">
+                        <div class="score-fill" style="width: {{ (rec.score * 100) }}%;"></div>
+                    </div>
+                    <div style="font-weight: bold; color: #333;">{{ rec.score }}/1.0</div>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <div class="detail-value">₹{{ rec.current_price }}</div>
+                        <div class="detail-label">Current Price (per quintal)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-value {% if rec.expected_price_change > 0 %}style='color: #4CAF50'{% elif rec.expected_price_change < 0 %}style='color: #f44336'{% endif %}">
+                            {{ rec.expected_price_change }}%
+                        </div>
+                        <div class="detail-label">Expected Change</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-value">{{ rec.risk_level.title() }}</div>
+                        <div class="detail-label">Risk Level</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-value">₹{{ rec.estimated_profit_per_acre }}</div>
+                        <div class="detail-label">Est. Profit/Bigha</div>
+                    </div>
+                </div>
+
+                <div class="advice-box">
+                    <strong>💡 AI Advice:</strong> {{ rec.recommendation }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="/recommend" style="background: linear-gradient(45deg, #667eea, #764ba2); color: white; padding: 12px 24px; text-decoration: none; border-radius: 25px; margin-right: 10px;">Get New Recommendations</a>
+            <a href="/" style="background: rgba(255,255,255,0.2); color: white; padding: 12px 24px; text-decoration: none; border-radius: 25px;">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

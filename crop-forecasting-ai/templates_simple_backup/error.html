@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Crop Forecasting AI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .error-container { max-width: 600px; text-align: center; color: white; padding: 20px; }
+        .error-icon { font-size: 4rem; margin-bottom: 20px; }
+        .error-title { font-size: 2rem; margin-bottom: 15px; }
+        .error-message { font-size: 1.1rem; margin-bottom: 30px; opacity: 0.9; line-height: 1.6; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; }
+        .back-btn { display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 12px 24px; text-decoration: none; border-radius: 25px; margin: 10px; transition: background 0.3s ease; }
+        .back-btn:hover { background: rgba(255,255,255,0.3); }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-icon">⚠️</div>
+        <h1 class="error-title">Oops! Something went wrong</h1>
+        <div class="error-message">
+            {{ error }}
+        </div>
+        <div>
+            <a href="/" class="back-btn">🏠 Go Home</a>
+            <a href="javascript:history.back()" class="back-btn">← Go Back</a>
+        </div>
+    </div>
+</body>
+</html>

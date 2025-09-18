@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Forecast - Indian Crop Forecasting AI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; color: white; margin-bottom: 40px; }
+        .header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .form-container { background: white; border-radius: 15px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 25px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #333; }
+        select, input { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; }
+        select:focus, input:focus { outline: none; border-color: #667eea; }
+        .btn { background: linear-gradient(45deg, #667eea, #764ba2); color: white; padding: 15px 30px; border: none; border-radius: 25px; font-size: 1.1rem; font-weight: 600; cursor: pointer; width: 100%; transition: transform 0.3s ease; }
+        .btn:hover { transform: scale(1.02); }
+        .back-btn { display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 10px 20px; text-decoration: none; border-radius: 25px; margin-bottom: 20px; }
+        .back-btn:hover { background: rgba(255,255,255,0.3); }
+        .info-box { background: #f8f9fa; border-left: 4px solid #667eea; padding: 15px; margin-bottom: 25px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-btn">← Back to Home</a>
+
+        <div class="header">
+            <h1>📈 AI Price Forecast</h1>
+            <p>Predict Indian crop prices using advanced machine learning</p>
+        </div>
+
+        <div class="form-container">
+            <div class="info-box">
+                <strong>How it works:</strong> Our AI analyzes APMC price patterns, seasonal trends, and market conditions to provide accurate forecasts for Indian agricultural markets with confidence intervals in ₹/quintal.
+            </div>
+
+            <form method="post">
+                <div class="form-group">
+                    <label for="crop_name">Select Indian Crop:</label>
+                    <select name="crop_name" id="crop_name" required>
+                        <option value="">Choose a crop...</option>
+                        {% for crop in crops %}
+                        <option value="{{ crop }}">{{ crop.title() }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="days">Forecast Period (Days):</label>
+                    <input type="number" name="days" id="days" min="1" max="365" value="30" required>
+                    <small style="color: #666; font-size: 0.9rem;">Enter between 1 and 365 days for price prediction</small>
+                </div>
+
+                <button type="submit" class="btn">Generate AI Forecast</button>
+            </form>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; color: white; opacity: 0.8;">
+            <p>Forecasts include confidence intervals and trend analysis for Indian markets</p>
+        </div>
+    </div>
+</body>
+</html>

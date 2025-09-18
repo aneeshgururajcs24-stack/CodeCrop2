@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendations - Indian Crop Forecasting AI</title>
+    <style>
+        :root {
+            --primary-green: #2E7D32;
+            --light-green: #4CAF50;
+            --accent-orange: #FF9800;
+            --text-dark: #1B5E20;
+            --text-light: #757575;
+            --background-light: #F8F9FA;
+            --white: #FFFFFF;
+            --border-light: #E0E0E0;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: var(--white);
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav a:hover {
+            color: var(--light-green);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .form-container {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border-light);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--light-green);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--primary-green), var(--light-green));
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .info-box {
+            background: var(--background-light);
+            border-left: 4px solid var(--light-green);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            color: var(--text-dark);
+        }
+
+        .small-text {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav {
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .form-container {
+                padding: 2rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="/" class="logo">🌾 Indian Crop AI</a>
+            <nav class="nav">
+                <a href="/">Home</a>
+                <a href="/crops">Crops</a>
+                <a href="/forecast">Forecast</a>
+                <a href="/recommend">Recommendations</a>
+                <a href="/market">Market</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>🎯 Smart Crop Recommendations</h1>
+            <p>AI-powered suggestions tailored to your Indian farm profile</p>
+        </div>
+
+        <div class="form-container">
+            <div class="info-box">
+                <strong>Personalized Analysis:</strong> Our AI considers your Indian state location, farm size in bigha, investment capacity, and risk tolerance to recommend the most suitable crops for maximum profitability in Indian agricultural markets.
+            </div>
+
+            <form method="post">
+                <div class="form-group">
+                    <label for="location">Farm Location (Indian State):</label>
+                    <input type="text" name="location" id="location" placeholder="e.g., Punjab, Maharashtra, Uttar Pradesh, Karnataka, Tamil Nadu" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="farm_size">Farm Size (in Bigha):</label>
+                    <input type="number" name="farm_size" id="farm_size" min="1" placeholder="25" required>
+                    <div class="small-text">Enter farm size in bigha (1 bigha ≈ 0.62 acres)</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">Investment Capacity:</label>
+                    <select name="budget" id="budget" required>
+                        <option value="">Select investment level...</option>
+                        <option value="low">Low - Limited investment capacity (₹50,000-₹2 lakh)</option>
+                        <option value="medium">Medium - Moderate investment capacity (₹2-₹5 lakh)</option>
+                        <option value="high">High - Substantial investment capacity (₹5+ lakh)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="risk_tolerance">Risk Preference:</label>
+                    <select name="risk_tolerance" id="risk_tolerance" required>
+                        <option value="">Select risk preference...</option>
+                        <option value="low">Low Risk - Conservative, stable crops</option>
+                        <option value="medium">Medium Risk - Balanced growth approach</option>
+                        <option value="high">High Risk - Aggressive, high-profit potential</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Get AI Recommendations</button>
+            </form>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem; color: white; opacity: 0.9;">
+            <p>Recommendations include profit estimates and market insights for Indian agriculture</p>
+        </div>
+    </div>
+</body>
+</html>

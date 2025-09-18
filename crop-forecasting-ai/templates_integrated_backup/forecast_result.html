@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ crop_name }} Forecast - Crop Forecasting AI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; color: white; margin-bottom: 40px; }
+        .header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .back-btn { display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 10px 20px; text-decoration: none; border-radius: 25px; margin-bottom: 20px; }
+        .back-btn:hover { background: rgba(255,255,255,0.3); }
+        .insights-card { background: white; border-radius: 15px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .insights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 25px; }
+        .insight-item { text-align: center; padding: 20px; background: #f8f9fa; border-radius: 10px; }
+        .insight-value { font-size: 1.8rem; font-weight: bold; color: #333; margin-bottom: 5px; }
+        .insight-label { color: #666; font-size: 0.9rem; }
+        .trend-positive { color: #4CAF50; }
+        .trend-negative { color: #f44336; }
+        .trend-stable { color: #FF9800; }
+        .forecast-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .forecast-table th, .forecast-table td { padding: 12px; text-align: center; border-bottom: 1px solid #ddd; }
+        .forecast-table th { background: #f8f9fa; font-weight: 600; }
+        .recommendation { background: #e3f2fd; border-left: 4px solid #2196F3; padding: 15px; border-radius: 5px; margin-top: 20px; }
+        .new-forecast-btn { background: linear-gradient(45deg, #667eea, #764ba2); color: white; padding: 10px 20px; text-decoration: none; border-radius: 25px; display: inline-block; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/forecast" class="back-btn">← New Forecast</a>
+
+        <div class="header">
+            <h1>{{ crop_name }} Price Forecast</h1>
+            <p>{{ days }}-day prediction with AI analysis</p>
+        </div>
+
+        <div class="insights-card">
+            <h2 style="margin-bottom: 25px; color: #333;">📊 Key Insights</h2>
+
+            <div class="insights-grid">
+                <div class="insight-item">
+                    <div class="insight-value">₹{{ insights.current_price }}</div>
+                    <div class="insight-label">Current Price (per quintal)</div>
+                </div>
+                <div class="insight-item">
+                    <div class="insight-value">₹{{ insights.avg_forecast_price }}</div>
+                    <div class="insight-label">Avg Forecast Price</div>
+                </div>
+                <div class="insight-item">
+                    <div class="insight-value {% if insights.price_change_pct > 0 %}trend-positive{% elif insights.price_change_pct < 0 %}trend-negative{% else %}trend-stable{% endif %}">
+                        {{ insights.price_change_pct }}%
+                    </div>
+                    <div class="insight-label">Expected Change</div>
+                </div>
+                <div class="insight-item">
+                    <div class="insight-value">{{ insights.trend.title() }}</div>
+                    <div class="insight-label">Price Trend</div>
+                </div>
+                <div class="insight-item">
+                    <div class="insight-value">{{ insights.volatility }}%</div>
+                    <div class="insight-label">Volatility</div>
+                </div>
+                <div class="insight-item">
+                    <div class="insight-value">{{ insights.risk_level.title() }}</div>
+                    <div class="insight-label">Risk Level</div>
+                </div>
+            </div>
+
+            <div class="recommendation">
+                <strong>💡 AI Recommendation:</strong> {{ insights.recommendation }}
+            </div>
+        </div>
+
+        <div class="insights-card">
+            <h2 style="margin-bottom: 20px; color: #333;">📈 Daily Price Forecast</h2>
+            <p style="color: #666; margin-bottom: 20px;">
+                Showing first 7 days of {{ total_forecasts }} total forecasts
+            </p>
+
+            <table class="forecast-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Predicted Price</th>
+                        <th>Price Range</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for day in forecast_data %}
+                    <tr>
+                        <td>{{ day.date }}</td>
+                        <td><strong>₹{{ day.predicted_price }}</strong></td>
+                        <td>₹{{ day.lower_bound }} - ₹{{ day.upper_bound }}</td>
+                        <td>95%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% if total_forecasts > 7 %}
+            <p style="color: #666; margin-top: 15px; text-align: center;">
+                ... and {{ total_forecasts - 7 }} more days in the complete forecast
+            </p>
+            {% endif %}
+        </div>
+
+        <div style="text-align: center;">
+            <a href="/forecast" class="new-forecast-btn">Get Another Forecast</a>
+            <a href="/" class="new-forecast-btn" style="margin-left: 10px;">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

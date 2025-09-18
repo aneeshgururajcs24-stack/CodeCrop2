@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Crops & Prices - Indian Crop Forecasting AI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; color: white; margin-bottom: 40px; }
+        .header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .crops-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .crop-card { background: white; border-radius: 15px; padding: 25px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); transition: transform 0.3s ease; }
+        .crop-card:hover { transform: translateY(-5px); }
+        .crop-name { font-size: 1.5rem; font-weight: bold; color: #333; margin-bottom: 15px; }
+        .crop-price { font-size: 2rem; color: #4CAF50; font-weight: bold; margin-bottom: 10px; }
+        .crop-details { margin-bottom: 15px; }
+        .crop-details p { margin-bottom: 8px; color: #666; }
+        .risk-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.9rem; font-weight: 600; text-transform: uppercase; }
+        .risk-low { background: #E8F5E8; color: #2E7D32; }
+        .risk-medium { background: #FFF3E0; color: #F57C00; }
+        .risk-high { background: #FFEBEE; color: #C62828; }
+        .back-btn { display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 10px 20px; text-decoration: none; border-radius: 25px; margin-bottom: 20px; }
+        .back-btn:hover { background: rgba(255,255,255,0.3); }
+        .summary { background: rgba(255,255,255,0.1); border-radius: 15px; padding: 20px; margin-bottom: 30px; text-align: center; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-btn">← Back to Home</a>
+
+        <div class="header">
+            <h1>Indian Crops & Live Market Prices</h1>
+        </div>
+
+        <div class="summary">
+            <h2>Currently tracking {{ total_crops }} major Indian crops with APMC-based price data (₹/quintal)</h2>
+        </div>
+
+        <div class="crops-grid">
+            {% for crop in crops %}
+            <div class="crop-card">
+                <div class="crop-name">{{ crop.name }}</div>
+                <div class="crop-price">₹{{ crop.current_price }}/quintal</div>
+                <div class="crop-details">
+                    <p><strong>Price Volatility:</strong> {{ crop.volatility }}%</p>
+                    <p><strong>Market Risk Level:</strong>
+                        <span class="risk-badge risk-{{ crop.risk_level }}">{{ crop.risk_level }}</span>
+                    </p>
+                </div>
+                <div style="margin-top: 15px;">
+                    <a href="/forecast" style="background: linear-gradient(45deg, #667eea, #764ba2); color: white; padding: 8px 16px; text-decoration: none; border-radius: 20px; font-size: 0.9rem;">Get AI Forecast</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <div style="background: rgba(255,255,255,0.1); border-radius: 15px; padding: 20px; color: white;">
+                <h3>Indian Agricultural Market Risk Guide</h3>
+                <p style="margin-top: 10px;">
+                    <span class="risk-badge risk-low">Low Risk</span> - Stable APMC prices, minimal volatility, suitable for conservative farming<br><br>
+                    <span class="risk-badge risk-medium">Medium Risk</span> - Moderate price fluctuations, balanced risk-reward for experienced farmers<br><br>
+                    <span class="risk-badge risk-high">High Risk</span> - High volatility, significant price changes, high potential returns but requires careful monitoring
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

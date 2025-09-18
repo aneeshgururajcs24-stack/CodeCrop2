@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendations - Indian Crop Forecasting AI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; color: white; margin-bottom: 40px; }
+        .header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .form-container { background: white; border-radius: 15px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 25px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #333; }
+        input, select { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; }
+        input:focus, select:focus { outline: none; border-color: #667eea; }
+        .btn { background: linear-gradient(45deg, #667eea, #764ba2); color: white; padding: 15px 30px; border: none; border-radius: 25px; font-size: 1.1rem; font-weight: 600; cursor: pointer; width: 100%; transition: transform 0.3s ease; }
+        .btn:hover { transform: scale(1.02); }
+        .back-btn { display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 10px 20px; text-decoration: none; border-radius: 25px; margin-bottom: 20px; }
+        .back-btn:hover { background: rgba(255,255,255,0.3); }
+        .info-box { background: #f8f9fa; border-left: 4px solid #667eea; padding: 15px; margin-bottom: 25px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-btn">← Back to Home</a>
+
+        <div class="header">
+            <h1>🎯 Smart Crop Recommendations</h1>
+            <p>AI-powered suggestions tailored to your Indian farm profile</p>
+        </div>
+
+        <div class="form-container">
+            <div class="info-box">
+                <strong>Personalized Analysis:</strong> Our AI considers your Indian state location, farm size in bigha, investment capacity, and risk tolerance to recommend the most suitable crops for maximum profitability in Indian agricultural markets.
+            </div>
+
+            <form method="post">
+                <div class="form-group">
+                    <label for="location">Farm Location (Indian State):</label>
+                    <input type="text" name="location" id="location" placeholder="e.g., Punjab, Maharashtra, Uttar Pradesh, Karnataka, Tamil Nadu" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="farm_size">Farm Size (in Bigha):</label>
+                    <input type="number" name="farm_size" id="farm_size" min="1" placeholder="25" required>
+                    <small style="color: #666; font-size: 0.9rem;">Enter farm size in bigha (1 bigha ≈ 0.62 acres)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">Investment Capacity:</label>
+                    <select name="budget" id="budget" required>
+                        <option value="">Select investment level...</option>
+                        <option value="low">Low - Limited investment capacity (₹50,000-₹2 lakh)</option>
+                        <option value="medium">Medium - Moderate investment capacity (₹2-₹5 lakh)</option>
+                        <option value="high">High - Substantial investment capacity (₹5+ lakh)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="risk_tolerance">Risk Preference:</label>
+                    <select name="risk_tolerance" id="risk_tolerance" required>
+                        <option value="">Select risk preference...</option>
+                        <option value="low">Low Risk - Conservative, stable crops</option>
+                        <option value="medium">Medium Risk - Balanced growth approach</option>
+                        <option value="high">High Risk - Aggressive, high-profit potential</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Get AI Recommendations</button>
+            </form>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; color: white; opacity: 0.8;">
+            <p>Recommendations include profit estimates and market insights for Indian agriculture</p>
+        </div>
+    </div>
+</body>
+</html>

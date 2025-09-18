@@ -103,7 +103,7 @@ class SimpleForecastModel:
         # Generate future features
         future_days = range(model_info['last_day'], model_info['last_day'] + days)
         future_dates = [datetime.now() + timedelta(days=i) for i in range(days)]
-        
+
         # Simple feature generation for future
         future_features = []
         for i, day_num in enumerate(future_days):
@@ -111,9 +111,12 @@ class SimpleForecastModel:
             # Assume demand/supply ratio stays around 1.0 with small variation
             demand_supply = np.random.normal(1.0, 0.1)
             future_features.append([day_num, month, demand_supply])
-        
+
+        # Convert to DataFrame to match training feature names
+        future_df = pd.DataFrame(future_features, columns=['day_num', 'month', 'demand_supply_ratio'])
+
         # Predict prices
-        predicted_prices = model.predict(future_features)
+        predicted_prices = model.predict(future_df)
         
         # Add some realistic uncertainty
         uncertainty = model_info['volatility'] * model_info['avg_price'] * 0.1
